@@ -1,0 +1,24 @@
+# Dépendances et fichiers générés
+node_modules/
+coverage/
+*.log
+
+# Données personnelles : jamais publiées (seul un fichier d'exemple peut l'être)
+data/*
+!data/exemple.json
+*.sqlite
+*.sqlite3
+*.db
+
+# Mots de passe et clés
+.env*
+!.env.example
+*.pem
+*.key
+
+# Réglages propres à un PC
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

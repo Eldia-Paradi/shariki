@@ -1,0 +1,17 @@
+name: Review par Claude
+
+# Une review à l'ouverture de la PR. Pour en redemander une : ajouter le label « review ».
+# Les consignes et le format sont partagés par tous les sites, dans le dépôt paradi.
+on:
+  pull_request:
+    types: [opened, ready_for_review, labeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    uses: Eldia-Paradi/paradi/.github/workflows/review-partagee.yml@main
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

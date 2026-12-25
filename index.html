@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shariki</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1><span lang="ja" aria-hidden="true">車力</span> Shariki</h1>
+    <input id="filtre-texte" type="search" placeholder="Filtrer ma liste" aria-label="Filtrer ma liste" />
+    <select id="filtre-type" aria-label="Type">
+      <option value="">Tous les types</option>
+      <option value="anime">Animés</option>
+      <option value="film">Films</option>
+      <option value="serie">Séries</option>
+    </select>
+    <button id="ouvrir-reglages" type="button">Réglages</button>
+    <button id="ouvrir-ajout" class="principal" type="button">Ajouter</button>
+  </header>
+  <nav id="statuts" aria-label="Statut"></nav>
+  <p id="alerte" role="alert" hidden><span></span> <button type="button">Réessayer</button></p>
+  <p id="demo" hidden>Ta liste contient des exemples. <button id="retirer-demo" type="button">Retirer les exemples</button></p>
+  <main>
+    <div id="grille"></div>
+    <p id="vide" hidden></p>
+    <button id="ajouter-demo" type="button" hidden>Remplir avec des exemples</button>
+  </main>
+  <p id="message" role="status" hidden><span></span> <button type="button" hidden>Annuler</button></p>
+
+  <dialog id="ajout" aria-labelledby="ajout-titre">
+    <h2 id="ajout-titre">Ajouter un titre</h2>
+    <input id="recherche" type="search" placeholder="Nom de l'animé, du film ou de la série" aria-label="Nom du titre" autocomplete="off" />
+    <p id="recherche-info"></p>
+    <ul id="resultats"></ul>
+    <div class="actions">
+      <button type="button" data-fermer>Fermer</button>
+      <button id="a-la-main" type="button">Ajouter à la main</button>
+    </div>
+  </dialog>
+
+  <dialog id="fiche" aria-labelledby="fiche-titre">
+    <form method="dialog">
+      <h2 id="fiche-titre"></h2>
+      <label>Titre <input name="titre" required maxlength="200" /></label>
+      <div class="ligne">
+        <label>Type <select name="type"></select></label>
+        <label>Statut <select name="statut"></select></label>
+        <label>Année <input name="annee" type="number" min="1880" max="2100" /></label>
+      </div>
+      <div class="ligne" id="champs-episodes">
+        <label>Saison <input name="saison" type="number" min="1" max="999" required /></label>
+        <label>Dernier épisode vu <input name="episode" type="number" min="0" max="9999" required /></label>
+      </div>
+      <label>Note sur 10 <input name="note" type="number" min="0" max="10" step="0.5" /></label>
+      <label>Commentaire <textarea name="commentaire" rows="3" maxlength="2000"></textarea></label>
+      <label>Adresse de l'affiche <input name="affiche" type="url" pattern="https://.*" title="Une adresse qui commence par https://" /></label>
+      <div class="actions">
+        <button id="supprimer" class="danger" type="button">Supprimer</button>
+        <button type="button" data-fermer>Annuler</button>
+        <button class="principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reglages" aria-labelledby="reglages-titre">
+    <form method="dialog">
+      <h2 id="reglages-titre">Réglages</h2>
+      <label>Clé TMDB (jeton d'accès en lecture ou clé API) <input name="cle" type="password" autocomplete="off" /></label>
+      <p>Elle remplit les affiches et le nombre d'épisodes. Elle est gratuite pour un usage personnel :
+        crée un compte, puis copie la clé depuis <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">la page API de TMDB</a>.
+        Elle reste sur ce PC, dans <code>data/reglages.json</code>.</p>
+      <p id="reglages-erreur" role="alert"></p>
+      <section>
+        <h3>À propos</h3>
+        <a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="tmdb.svg" alt="TMDB" width="48" height="48" /></a>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </section>
+      <div class="actions">
+        <button type="button" data-fermer>Annuler</button>
+        <button class="principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
