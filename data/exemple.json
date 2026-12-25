@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "titres": [
+    {
+      "id": "exemple-1", "type": "anime", "titre": "Un animé inventé", "annee": 2024, "affiche": "",
+      "statut": "en_cours", "saison": 2, "episode": 5, "saisons": [12, 24], "finie": false,
+      "note": 8.5, "commentaire": "De fausses données, pour montrer le format.",
+      "tmdb": { "media": "tv", "id": 1 }, "modifie": "2026-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "exemple-2", "type": "film", "titre": "Un film inventé", "annee": null, "affiche": "",
+      "statut": "a_voir", "note": null, "commentaire": "", "modifie": "2026-01-01T12:00:00.000Z"
+    }
+  ]
+}
